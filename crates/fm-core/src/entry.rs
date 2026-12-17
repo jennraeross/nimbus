@@ -231,13 +231,16 @@ mod tests {
         let dir = tempfile::tempdir().expect("temp");
         std::fs::write(dir.path().join("a.txt"), b"x").expect("write");
         std::fs::create_dir(dir.path().join("sub")).expect("mkdir");
-        let mut expected = 2;
         #[cfg(unix)]
-        {
+        let expected = {
+            let mut expected = 2;
             if std::os::unix::fs::symlink(dir.path().join("sub"), dir.path().join("link")).is_ok() {
                 expected = 3;
             }
-        }
+            expected
+        };
+        #[cfg(not(unix))]
+        let expected = 2;
         let listing = list_dir(dir.path());
         assert!(listing.error.is_none());
         assert_eq!(listing.entries.len(), expected);

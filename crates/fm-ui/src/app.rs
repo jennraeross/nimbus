@@ -1754,6 +1754,7 @@ impl Nimbus {
         } else {
             10.0
         };
+        #[cfg_attr(not(target_os = "macos"), allow(unused_variables))]
         let panel = egui::Panel::top("top")
             .exact_size(TOPBAR_H)
             .frame(egui::Frame::NONE.fill(palette.sidebar))
