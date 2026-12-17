@@ -116,7 +116,7 @@ pub fn volumes() -> Vec<Volume> {
         }
         if out
             .iter()
-            .any(|volume| volume.path == PathBuf::from(&mount))
+            .any(|volume| volume.path.as_path() == Path::new(&mount))
         {
             continue;
         }
@@ -188,14 +188,14 @@ fn network_label(name: &str) -> String {
 /// Unmounts a removable volume or a GVFS mount.
 pub fn eject(path: &Path) -> io::Result<()> {
     let text = path.display().to_string();
-    if text.starts_with("/media/") || text.starts_with("/mnt/") || text.starts_with("/run/media/") {
-        if super::in_path("umount") {
-            let status = Command::new("umount").arg(path).status()?;
-            if !status.success() {
-                return Err(io::Error::other(format!("umount failed for {text}")));
-            }
-            return Ok(());
+    if (text.starts_with("/media/") || text.starts_with("/mnt/") || text.starts_with("/run/media/"))
+        && super::in_path("umount")
+    {
+        let status = Command::new("umount").arg(path).status()?;
+        if !status.success() {
+            return Err(io::Error::other(format!("umount failed for {text}")));
         }
+        return Ok(());
     }
     if super::in_path("gio") {
         let status = Command::new("gio")

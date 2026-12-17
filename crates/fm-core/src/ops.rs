@@ -600,11 +600,14 @@ pub fn list_trash() -> Result<Vec<TrashEntry>, String> {
             trash::os_limited::list().map_err(|err| format!("Could not read the Trash: {err}"))?;
         let mut entries: Vec<TrashEntry> = items
             .into_iter()
-            .map(|item| TrashEntry {
-                id: item.id,
-                name: item.name.to_string_lossy().into_owned(),
-                original_path: item.original_path(),
-                time_deleted: Some(item.time_deleted),
+            .map(|item| {
+                let original_path = item.original_path();
+                TrashEntry {
+                    id: item.id,
+                    name: item.name.to_string_lossy().into_owned(),
+                    original_path,
+                    time_deleted: Some(item.time_deleted),
+                }
             })
             .collect();
         entries.sort_by(|a, b| {
