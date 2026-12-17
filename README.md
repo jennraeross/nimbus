@@ -44,7 +44,7 @@ Nimbus makes it easy to see where you are, find what you need, and move files wi
 
 ## Install and run
 
-Nimbus is not published as a binary release yet. Build it from source. You need Rust 1.95 or later.
+Nimbus does not have downloadable release builds yet. Build it from source. You need Rust 1.95 or later. Release builds are created by the release workflow when a version tag is pushed; see the [packaging guide](docs/packaging.md).
 
 ```sh
 git clone https://github.com/jennraeross/nimbus.git

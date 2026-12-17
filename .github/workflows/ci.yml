@@ -58,4 +58,69 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: nimbus-macos
-          path: package/nimbus-*.dmg
+          path: package/Nimbus-*.dmg
+
+  package-windows:
+    name: Windows package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Ensure NSIS
+        shell: pwsh
+        run: |
+          $installed = (Test-Path "${env:ProgramFiles(x86)}\NSIS\makensis.exe") -or (Test-Path "$env:ProgramFiles\NSIS\makensis.exe") -or [bool](Get-Command makensis -ErrorAction SilentlyContinue)
+          if (-not $installed) {
+            choco install nsis -y --no-progress
+            if ($LASTEXITCODE -ne 0) {
+              throw "Could not install NSIS"
+            }
+          }
+
+      - name: Package zip and installer
+        shell: pwsh
+        run: pwsh -NoProfile -File packaging/windows/package.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nimbus-windows
+          path: |
+            package/Nimbus-*-windows-x64.zip
+            package/Nimbus-*-windows-x64-setup.exe
+          if-no-files-found: error
+
+  package-linux:
+    name: Linux packages
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxi-dev \
+            libxrandr-dev libgl1-mesa-dev libegl1-mesa-dev pkg-config \
+            libasound2-dev squashfs-tools
+
+      - name: Package tarball, deb and AppImage
+        env:
+          BUILD_APPIMAGE: '1'
+        run: packaging/linux/package.sh release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nimbus-linux
+          path: |
+            package/Nimbus-*-linux-*.tar.gz
+            package/Nimbus-*-linux-*.deb
+            package/Nimbus-*-linux-*.AppImage
+          if-no-files-found: error

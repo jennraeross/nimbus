@@ -5,7 +5,7 @@
 use std::process::Command;
 
 /// Default release feed: the latest release JSON from GitHub.
-pub const DEFAULT_FEED: &str = "https://api.github.com/repos/nimbus/nimbus/releases/latest";
+pub const DEFAULT_FEED: &str = "https://api.github.com/repos/jennraeross/nimbus/releases/latest";
 
 /// The result of one update check.
 #[derive(Clone, Debug, PartialEq, Eq)]

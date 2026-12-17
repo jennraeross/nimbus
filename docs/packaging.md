@@ -1,72 +1,163 @@
-# Packaging
+# Packaging and releases
 
-The app is one binary plus the `nimbus-preview` helper, with no runtime data besides themes
-and settings. Build with `cargo build --release -p nimbus`; the binaries land in
-`target/release/`.
+Nimbus ships as one app binary plus the `nimbus-preview` helper. Keep the two binaries together,
+because the app starts the helper as a sibling process.
 
-The macOS script was run on macOS with the debug profile: it built `Nimbus.app` with the
-helper, icon and Info.plist, signed it ad-hoc and made a DMG. `plutil -lint` and
-`codesign --verify --deep --strict` passed. The release build and release DMG run in CI. The
-Linux and Windows commands below were not run yet.
+## Release workflow
+
+`.github/workflows/release.yml` builds and publishes a GitHub Release when a `v*` tag is pushed.
+The tag must match the workspace version in `Cargo.toml`. For example, for version `0.2.0`:
+
+```sh
+# Update version in Cargo.toml, commit, then:
+git tag v0.2.0
+git push origin v0.2.0
+```
+
+You can also run **Release → Run workflow** from the Actions tab and enter an existing tag.
+
+The workflow:
+
+1. **verify** checks that the tag matches `Cargo.toml`, then runs `cargo fmt --check`,
+   `cargo clippy --workspace --all-targets --locked -- -D warnings` and
+   `cargo test --workspace --locked`.
+2. **macos** builds arm64 and x86_64 and merges them with `lipo`, then makes a DMG with the app
+   and an `Applications` link.
+3. **windows** builds the 64-bit binaries, signs them if a certificate is configured, and makes
+   a portable zip and an NSIS installer.
+4. **linux** builds the binaries on Ubuntu 22.04 and makes a tarball, a `.deb` and an AppImage.
+5. **publish** downloads all files, writes `SHA256SUMS.txt`, and creates or updates the GitHub
+   Release with generated notes. Versions with a hyphen (for example `0.2.0-rc1`) are marked as
+   pre-releases.
+
+Release assets have these names:
+
+- `Nimbus-<version>-macOS-universal.dmg`
+- `Nimbus-<version>-windows-x64.zip` (portable: `nimbus.exe` and `nimbus-preview.exe`)
+- `Nimbus-<version>-windows-x64-setup.exe` (per-user installer, Start Menu and desktop shortcuts)
+- `Nimbus-<version>-linux-x86_64.tar.gz` (binaries, `nimbus.desktop`, icons, `install.sh`)
+- `Nimbus-<version>-linux-x86_64.deb`
+- `Nimbus-<version>-linux-x86_64.AppImage`
+- `SHA256SUMS.txt`
+
+The app's update check reads
+`https://api.github.com/repos/jennraeross/nimbus/releases/latest`, compares its `tag_name` with
+the running version, and opens the release page. `NIMBUS_UPDATE_URL` can override the feed URL.
+
+## Signing secrets
+
+All signing is optional. Without secrets, the macOS app is signed ad-hoc and Windows binaries
+are unsigned. Add these repository secrets under **Settings → Secrets and variables → Actions**:
+
+| Secret | Platform | Purpose |
+| --- | --- | --- |
+| `MACOS_CERTIFICATE` | macOS | Base64 of a `.p12` with a **Developer ID Application** certificate and key |
+| `MACOS_CERTIFICATE_PASSWORD` | macOS | Password for that `.p12` |
+| `APPLE_ID` | macOS | Apple ID for `notarytool` |
+| `APPLE_APP_SPECIFIC_PASSWORD` | macOS | App-specific password for that Apple ID |
+| `APPLE_TEAM_ID` | macOS | Apple developer team ID |
+| `WINDOWS_CERTIFICATE` | Windows | Base64 of a `.pfx` code-signing certificate |
+| `WINDOWS_CERTIFICATE_PASSWORD` | Windows | Password for that `.pfx` |
+
+With the macOS secrets, the helper, app and DMG are signed with hardened runtime, submitted to
+Apple's notary service, and stapled. With the Windows secrets, `nimbus.exe`, `nimbus-preview.exe`
+and the installer are signed with SHA-256 and a DigiCert timestamp.
+
+Without notarisation, macOS users must right-click the app and choose **Open** the first time.
+Without a Windows certificate, SmartScreen warns about the installer.
 
 ## macOS
 
 ```sh
-packaging/macos/package.sh          # release app bundle and DMG
-packaging/macos/package.sh debug    # debug build for a quick check
-SKIP_DMG=1 packaging/macos/package.sh
+rustup target add aarch64-apple-darwin x86_64-apple-darwin
+UNIVERSAL=1 packaging/macos/package.sh release
+packaging/macos/package.sh debug     # quick local bundle and DMG
 ```
 
-The script reads the workspace version, builds `nimbus` and `nimbus-preview`, and writes:
+Environment switches:
 
-- `package/Nimbus.app` with `Contents/MacOS/nimbus`, `Contents/MacOS/nimbus-preview`,
-  `Contents/Info.plist` and `Contents/Resources/Nimbus.icns`.
-- `package/nimbus-<version>.dmg` with the app volume, unless `SKIP_DMG=1`.
+- `UNIVERSAL=1` builds and merges both architectures.
+- `SKIP_DMG=1` builds only `package/Nimbus.app`.
+- `MACOS_SIGN_IDENTITY` signs with a Developer ID and hardened runtime; unset means ad-hoc.
+- `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` and `APPLE_TEAM_ID` enable notarisation.
+- `SKIP_NOTARIZE=1` signs without notarising.
 
-It signs the bundle ad-hoc (`codesign --force --deep --sign -`). Notarisation needs a developer
-ID; without it, users must right-click → Open the first time. The bundle identifier is
-`dev.nimbus.app`, the minimum system version is 11.0, and the bundle declares itself a viewer
-for `public.folder`.
+Outputs are `package/Nimbus.app` and `package/Nimbus-<version>-macOS-<arch>.dmg`, where `<arch>`
+is `universal`, `arm64` or `x86_64`. The DMG contains `Nimbus.app` and an `Applications` link.
+The bundle identifier is `dev.nimbus.app`, the minimum system version is 11.0, and it declares
+itself a viewer for `public.folder`.
+
+## Windows
+
+```powershell
+pwsh packaging\windows\package.ps1
+# or, after a release build:
+pwsh packaging\windows\package.ps1 -Version 0.1.0 -SkipBuild
+```
+
+`package.ps1` builds the release binaries unless `-SkipBuild` is given, stages
+`nimbus.exe` and `nimbus-preview.exe`, makes the zip, and runs NSIS with
+`packaging\windows\nimbus.nsi` to build the installer under `package\`. Install NSIS first, or
+run on `windows-latest` (the workflows install NSIS with Chocolatey if it is missing). The
+installer installs per user to `%LOCALAPPDATA%\Programs\Nimbus` and does not remove user themes
+or settings on uninstall.
+
+`apps/nimbus/build.rs` uses `embed-resource` to put `assets/Nimbus.ico` and version metadata into
+the Windows executables. The binary uses `windows_subsystem = "windows"` in release, so no
+console window appears.
 
 ## Linux
 
 ```sh
-cargo build --release -p nimbus
-mkdir -p package/AppDir/usr/bin
-cp target/release/nimbus package/AppDir/usr/bin/
-cp assets/icon-256.png package/AppDir/nimbus.png
-# Add assets/nimbus.desktop for the application menu.
-# AppImage tooling, or a plain tarball:
-tar -czf nimbus-linux-x86_64.tar.gz -C target/release nimbus nimbus-preview
+sudo apt-get install -y libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev \
+  libxi-dev libxrandr-dev libgl1-mesa-dev libegl1-mesa-dev pkg-config libasound2-dev
+packaging/linux/package.sh release
+BUILD_APPIMAGE=1 packaging/linux/package.sh release   # also builds the AppImage
 ```
 
-Dependencies on a minimal system: `libxkbcommon`, `libwayland-client`, X11 libs for the X11 path,
-ALSA (`libasound2`) for audio playback, and a GL driver for the glow backend.
+The script needs `dpkg-deb` (for the `.deb`) and, with `BUILD_APPIMAGE=1`, `curl` and network
+access. AppImage tooling is cached in `package/appimage-tools/`. AppImage packaging is only wired
+for x86_64.
 
-## Windows
+- The tarball contains `nimbus`, `nimbus-preview`, `nimbus.desktop`, `hicolor/` icons and
+  `install.sh`. Run `./install.sh` to install into `~/.local` (or set `PREFIX`).
+- The `.deb` installs to `/usr/bin` with the desktop entry and hicolor icons. It depends on
+  X11/Wayland/OpenGL/ALSA libraries and recommends `bubblewrap` (preview sandbox) and `curl`
+  (update checks).
+- The AppImage is built with `linuxdeploy` and `appimagetool`.
 
-```sh
-cargo build --release -p nimbus --target x86_64-pc-windows-msvc
-# zip nimbus.exe and nimbus-preview.exe, or wrap them with WiX/MSIX later
-```
+Build Linux release binaries on Ubuntu 22.04 or an older distribution so they use an older glibc
+and run on more systems.
 
-The binary uses `windows_subsystem = "windows"` in release, so no console window appears.
+## Icons
 
-## Icons and metadata
+`packaging/make-icons.py` builds all platform assets from `assets/nimbus icon@3x.png` using
+Pillow. Run `python3 packaging/make-icons.py` from the repo root:
 
-`assets/nimbus icon@3x.png` is the icon source. `packaging/make-icons.py` builds the
-platform icons from it, with corner rounding for each platform:
+- `assets/icon-macos.png` and `assets/Nimbus.icns` (needs macOS `iconutil`): 824×824 body on a
+  1024 canvas, corner radius 185.4 (~22.4%).
+- `assets/icon-windows.png`, `assets/Nimbus.ico` (16, 24, 32, 48, 64, 128, 256): full-bleed at
+  Windows sizes, 2px corner radius at 48×48.
+- `assets/icon-256.png` and `assets/linux/hicolor/<size>x<size>/apps/nimbus.png` (16 to 512):
+  12px inset and 8px corner radius on 128×128.
 
-- `assets/Nimbus.icns` and `assets/icon-macos.png`: macOS grid, 824×824 body on a 1024
-  canvas with a 185.4px corner radius (~22.4% of the body).
-- `assets/icon-windows.png`: full-bleed, 2px corner radius at 48×48 (4.17%).
-- `assets/icon-256.png`: Linux/GNOME, 12px inset and 8px corner radius on 128×128.
+The window icon comes from the platform PNG through `ViewportBuilder::with_icon`.
 
-The window icon is loaded from the platform PNG through `ViewportBuilder::with_icon`; the
-macOS bundle icon comes from `CFBundleIconFile` and `assets/Nimbus.icns`.
+## CI and local checks
 
-## CI
+`.github/workflows/ci.yml` runs format, clippy, tests and a release build on Linux, macOS and
+Windows. It also runs the platform packagers on every push and pull request: macOS DMG, Windows
+zip and NSIS installer, and Linux tarball, `.deb` and AppImage. Those artifacts are not
+published releases; tags publish through the release workflow.
 
-`.github/workflows/ci.yml` runs fmt, clippy, test and a release build on ubuntu, macos and
-windows. A separate `macOS app bundle` job runs `packaging/macos/package.sh release` and uploads
-the DMG as an artifact.
+Checked on macOS before the first release workflow run:
+
+- `packaging/macos/package.sh debug` made a bundle and DMG; `codesign --verify --strict` passed,
+  and the DMG mounted with `Nimbus.app` and the `Applications` link.
+- `makensis` compiled `packaging/windows/nimbus.nsi` locally with placeholder binaries.
+- `packaging/linux/package.sh` was checked on macOS with stub binaries and a stub `dpkg-deb`.
+- `actionlint` passed on both workflow files.
+
+Not yet checked on real runners: the universal macOS build, the Windows `package.ps1` run,
+the Linux build and AppImage, and signing/notarisation. The first tag or workflow run will
+exercise those paths.

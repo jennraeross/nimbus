@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Nimbus
+Comment=A calm, fast file manager
+Exec=nimbus
+Icon=nimbus
+Terminal=false
+Categories=System;FileManager;
+Keywords=files;file manager;finder;
+StartupNotify=true
+StartupWMClass=nimbus

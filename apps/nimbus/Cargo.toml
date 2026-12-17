@@ -17,6 +17,9 @@ path = "src/main.rs"
 name = "nimbus-preview"
 path = "src/bin/nimbus-preview.rs"
 
+[build-dependencies]
+embed-resource = "3.0"
+
 [dependencies]
 fm-core = { path = "../../crates/fm-core" }
 fm-ui = { path = "../../crates/fm-ui" }

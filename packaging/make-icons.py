@@ -6,6 +6,8 @@ Corner shape follows each platform's app icon guidelines:
 - Windows: full-bleed, 2px corner radius at 48x48 (4.17% of the body).
 - Linux (GNOME): 12px inset and 8px corner radius on a 128x128 canvas.
 
+Also builds the Windows .ico and the Linux hicolor icon sizes.
+
 Run from the repo root: python3 packaging/make-icons.py
 Requires Pillow. Nimbus.icns also needs macOS iconutil.
 """
@@ -61,6 +63,23 @@ def save_png(image, name, size):
     image.resize((size, size), Image.Resampling.LANCZOS).save(ASSETS / name, optimize=True)
 
 
+def save_windows_ico(windows_master):
+    icon = windows_master.resize((256, 256), Image.Resampling.LANCZOS)
+    icon.save(
+        ASSETS / "Nimbus.ico",
+        format="ICO",
+        sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)],
+    )
+
+
+def save_linux_icons(linux_master):
+    hicolor = ASSETS / "linux" / "hicolor"
+    for size in (16, 32, 48, 64, 128, 256, 512):
+        path = hicolor / f"{size}x{size}" / "apps" / "nimbus.png"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        linux_master.resize((size, size), Image.Resampling.LANCZOS).save(path, optimize=True)
+
+
 def save_icns(mac_master):
     iconutil = shutil.which("iconutil")
     if iconutil is None:
@@ -93,10 +112,12 @@ def main():
     # Windows: 2px corner radius at 48x48, full bleed.
     windows = build_icon(flat, inset=0.0, radius_ratio=2 / 48)
     save_png(windows, "icon-windows.png", 256)
+    save_windows_ico(windows)
 
     # Linux / GNOME: 12px inset and 8px corner radius on 128.
     linux = build_icon(flat, inset=12 / 128, radius_ratio=8 / 104)
     save_png(linux, "icon-256.png", 256)
+    save_linux_icons(linux)
 
 
 if __name__ == "__main__":
