@@ -1,0 +1,91 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/fm-core",
+    "crates/fm-fs",
+    "crates/fm-ui",
+    "crates/nimbus-preview",
+    "apps/nimbus",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.95"
+repository = "https://example.invalid/nimbus"
+
+[workspace.dependencies]
+eframe = { version = "0.37", default-features = false, features = [
+    "default_fonts",
+    "glow",
+    "wayland",
+    "x11",
+] }
+egui = "0.37"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = { version = "0.8", features = ["preserve_order"] }
+thiserror = "2"
+libc = "0.2"
+log = "0.4"
+env_logger = "0.11"
+notify = "8"
+trash = "5"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+open = "5"
+dirs = "6"
+clipboard-rs = { version = "0.3.6", default-features = false }
+image = { version = "0.25", default-features = false, features = [
+    "png",
+    "jpeg",
+    "gif",
+    "webp",
+    "bmp",
+    "tiff",
+    "ico",
+] }
+tempfile = "3"
+syntect = { version = "5", default-features = false, features = ["regex-fancy"] }
+two-face = { version = "0.5.3", default-features = false, features = ["syntect-fancy"] }
+flate2 = "1"
+pulldown-cmark = { version = "0.13", default-features = false }
+drag = "2.2"
+rodio = { version = "0.23", default-features = false, features = [
+    "playback",
+    "flac",
+    "mp3",
+    "mp4",
+    "vorbis",
+    "wav",
+    "symphonia-aiff",
+    "symphonia-alac",
+    "symphonia-adpcm",
+] }
+cfb = "0.17"
+rawler = "0.8"
+winit = { version = "0.30", default-features = false }
+
+# craft-libs, one pin for every crate.
+craft-theme = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+craft-keymap = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+craft-settings = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+craft-pdf = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178", default-features = false, features = ["raster"] }
+craft-svg = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178", default-features = false, features = ["tree-render-system-fonts"] }
+craft-image-codecs = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178", default-features = false, features = ["heif", "jxl", "avif-decode", "exr", "dds", "jp2", "pnm", "tga", "webp", "iff", "jpegls", "xpm", "dicom", "dpx", "fits", "sgi", "sunraster"] }
+
+# craft-pdf's raster backend needs the patched hayro/vello/kurbo copies from the same craft-libs pin.
+[patch.crates-io]
+hayro = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+hayro-interpret = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+hayro-syntax = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+hayro-jbig2 = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+vello_cpu = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+vello_common = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+kurbo = { git = "https://github.com/storytold/craft-libs", rev = "63fdfec75a5095fb27fb0e47049e00b6d7a83178" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"

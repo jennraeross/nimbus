@@ -1,0 +1,20 @@
+[package]
+name = "fm-fs"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+open = { workspace = true }
+zip = { workspace = true }
+clipboard-rs = { workspace = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+clipboard-rs = { workspace = true, features = ["wayland"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

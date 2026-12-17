@@ -1,0 +1,75 @@
+{
+  "schema": "craft-design-theme",
+  "schema_version": 1,
+  "id": "craft.rose-pine",
+  "name": "Rosé Pine",
+  "version": 1,
+  "variants": "both",
+  "contrast_intent": "standard",
+  "seeds": {
+    "accent": "#c4a7e7",
+    "neutral": "#1f1d2e",
+    "status": {
+      "bad": "#eb6f92",
+      "good": "#9ccfd8",
+      "info": "#9ccfd8",
+      "warn": "#f6c177"
+    }
+  },
+  "shape": null,
+  "light": {
+    "seeds": {
+      "accent": "#907aa9",
+      "neutral": "#dfdad9",
+      "status": {
+        "bad": "#b4637a",
+        "good": "#286983",
+        "info": "#56949f",
+        "warn": "#ea9d34"
+      }
+    },
+    "accent.border": "#907aa978",
+    "accent.soft": "#907aa92e",
+    "accent.solid": "#907aa9",
+    "caption.close_hover": "#b4637a",
+    "caption.close_text": "#575279",
+    "line.border": "#dfdad9",
+    "line.control_edge": "#cecacd",
+    "line.divider": "#f2e9e1",
+    "state.hover": "#f2e9e1",
+    "state.pressed": "#dfdad9",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#faf4ed",
+    "surface.canvas": "#faf4ed",
+    "surface.chrome": "#f2e9e1",
+    "surface.panel": "#fffaf3",
+    "surface.sunken": "#f2e9e1",
+    "text.faint": "#9893a5",
+    "text.muted": "#797593",
+    "text.normal": "#575279"
+  },
+  "dark": {
+    "accent.border": "#c4a7e778",
+    "accent.soft": "#c4a7e72e",
+    "accent.solid": "#c4a7e7",
+    "caption.close_hover": "#eb6f92",
+    "caption.close_text": "#e0def4",
+    "data.scope": "#191724",
+    "line.border": "#403d52",
+    "line.control_edge": "#524f67",
+    "line.divider": "#26233a",
+    "state.hover": "#26233a",
+    "state.pressed": "#403d52",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#191724",
+    "surface.canvas": "#191724",
+    "surface.chrome": "#191724",
+    "surface.panel": "#1f1d2e",
+    "surface.sunken": "#26233a",
+    "text.faint": "#6e6a86",
+    "text.muted": "#908caa",
+    "text.normal": "#e0def4"
+  }
+}

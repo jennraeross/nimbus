@@ -1,0 +1,75 @@
+{
+  "schema": "craft-design-theme",
+  "schema_version": 1,
+  "id": "craft.dracula",
+  "name": "Dracula",
+  "version": 1,
+  "variants": "both",
+  "contrast_intent": "standard",
+  "seeds": {
+    "accent": "#bd93f9",
+    "neutral": "#282a36",
+    "status": {
+      "bad": "#ff5555",
+      "good": "#50fa7b",
+      "info": "#8be9fd",
+      "warn": "#f1fa8c"
+    }
+  },
+  "shape": null,
+  "light": {
+    "seeds": {
+      "accent": "#644ac9",
+      "neutral": "#cfc9b8",
+      "status": {
+        "bad": "#cb3a2a",
+        "good": "#14710a",
+        "info": "#036a96",
+        "warn": "#846e15"
+      }
+    },
+    "accent.border": "#644ac978",
+    "accent.soft": "#644ac92e",
+    "accent.solid": "#644ac9",
+    "caption.close_hover": "#cb3a2a",
+    "caption.close_text": "#1f1f1f",
+    "line.border": "#cfcfde",
+    "line.control_edge": "#cfcfde",
+    "line.divider": "#efeddc",
+    "state.hover": "#efeddc",
+    "state.pressed": "#cfcfde",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#fffbeb",
+    "surface.canvas": "#fffbeb",
+    "surface.chrome": "#efeddc",
+    "surface.panel": "#efeddc",
+    "surface.sunken": "#efeddc",
+    "text.faint": "#6c664b",
+    "text.muted": "#6c664b",
+    "text.normal": "#1f1f1f"
+  },
+  "dark": {
+    "accent.border": "#bd93f978",
+    "accent.soft": "#bd93f92e",
+    "accent.solid": "#bd93f9",
+    "caption.close_hover": "#ff5555",
+    "caption.close_text": "#f8f8f2",
+    "data.scope": "#21222c",
+    "line.border": "#44475a",
+    "line.control_edge": "#6272a4",
+    "line.divider": "#44475a",
+    "state.hover": "#44475a",
+    "state.pressed": "#565970",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#282a36",
+    "surface.canvas": "#21222c",
+    "surface.chrome": "#21222c",
+    "surface.panel": "#282a36",
+    "surface.sunken": "#191a21",
+    "text.faint": "#9da1bd",
+    "text.muted": "#c5c8de",
+    "text.normal": "#f8f8f2"
+  }
+}

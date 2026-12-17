@@ -1,0 +1,39 @@
+[package]
+name = "fm-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+fm-core = { path = "../fm-core" }
+fm-fs = { path = "../fm-fs" }
+nimbus-preview = { path = "../nimbus-preview" }
+eframe = { workspace = true }
+egui = { workspace = true }
+craft-theme = { workspace = true }
+craft-keymap = { workspace = true }
+craft-settings = { workspace = true }
+image = { workspace = true }
+syntect = { workspace = true }
+two-face = { workspace = true }
+pulldown-cmark = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+notify = { workspace = true }
+open = { workspace = true }
+dirs = { workspace = true }
+log = { workspace = true }
+trash = { workspace = true }
+rodio = { workspace = true }
+winit = { workspace = true }
+
+[target.'cfg(any(target_os = "macos", windows))'.dependencies]
+drag = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

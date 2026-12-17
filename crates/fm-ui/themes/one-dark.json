@@ -1,0 +1,76 @@
+{
+  "schema": "craft-design-theme",
+  "schema_version": 1,
+  "id": "craft.one-dark",
+  "name": "One Dark",
+  "version": 1,
+  "variants": "both",
+  "contrast_intent": "standard",
+  "seeds": {
+    "accent": "#61afef",
+    "neutral": "#282c34",
+    "status": {
+      "bad": "#e06c75",
+      "good": "#98c379",
+      "info": "#61afef",
+      "warn": "#e5c07b"
+    }
+  },
+  "shape": null,
+  "light": {
+    "seeds": {
+      "accent": "#4078f2",
+      "neutral": "#d3d3d3",
+      "status": {
+        "bad": "#e45649",
+        "good": "#50a14f",
+        "info": "#0184bc",
+        "warn": "#c18401"
+      }
+    },
+    "accent.border": "#4078f278",
+    "accent.soft": "#4078f22e",
+    "accent.solid": "#4078f2",
+    "caption.close_hover": "#e45649",
+    "caption.close_text": "#383a42",
+    "data.scope": "#f0f0f0",
+    "line.border": "#dbdbdc",
+    "line.control_edge": "#c8c8c9",
+    "line.divider": "#e5e5e6",
+    "state.hover": "#e5e5e6",
+    "state.pressed": "#d5d5d6",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#fafafa",
+    "surface.canvas": "#fafafa",
+    "surface.chrome": "#f0f0f0",
+    "surface.panel": "#f0f0f0",
+    "surface.sunken": "#e5e5e6",
+    "text.faint": "#a0a1a7",
+    "text.muted": "#696c77",
+    "text.normal": "#383a42"
+  },
+  "dark": {
+    "accent.border": "#61afef78",
+    "accent.soft": "#61afef2e",
+    "accent.solid": "#61afef",
+    "caption.close_hover": "#be5046",
+    "caption.close_text": "#d7dae0",
+    "data.scope": "#21252b",
+    "line.border": "#181a1f",
+    "line.control_edge": "#3a3f4b",
+    "line.divider": "#181a1f",
+    "state.hover": "#31363f",
+    "state.pressed": "#353b45",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#21252b",
+    "surface.canvas": "#21252b",
+    "surface.chrome": "#21252b",
+    "surface.panel": "#282c34",
+    "surface.sunken": "#1b1d23",
+    "text.faint": "#9da5b4",
+    "text.muted": "#b2b9c5",
+    "text.normal": "#d7dae0"
+  }
+}

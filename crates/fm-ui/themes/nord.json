@@ -1,0 +1,76 @@
+{
+  "schema": "craft-design-theme",
+  "schema_version": 1,
+  "id": "craft.nord",
+  "name": "Nord",
+  "version": 1,
+  "variants": "both",
+  "contrast_intent": "standard",
+  "seeds": {
+    "accent": "#88c0d0",
+    "neutral": "#3b4252",
+    "status": {
+      "bad": "#bf616a",
+      "good": "#a3be8c",
+      "info": "#81a1c1",
+      "warn": "#ebcb8b"
+    }
+  },
+  "shape": null,
+  "light": {
+    "seeds": {
+      "accent": "#5e81ac",
+      "neutral": "#d8dee9",
+      "status": {
+        "bad": "#bf616a",
+        "good": "#4c8c5c",
+        "info": "#5e81ac",
+        "warn": "#a67c1c"
+      }
+    },
+    "accent.border": "#5e81ac78",
+    "accent.soft": "#5e81ac2e",
+    "accent.solid": "#5e81ac",
+    "caption.close_hover": "#bf616a",
+    "caption.close_text": "#2e3440",
+    "data.scope": "#e5e9f0",
+    "line.border": "#d8dee9",
+    "line.control_edge": "#b9c0cd",
+    "line.divider": "#d8dee9",
+    "state.hover": "#e5e9f0",
+    "state.pressed": "#d8dee9",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#eceff4",
+    "surface.canvas": "#eceff4",
+    "surface.chrome": "#e5e9f0",
+    "surface.panel": "#e5e9f0",
+    "surface.sunken": "#d8dee9",
+    "text.faint": "#6b7689",
+    "text.muted": "#4c566a",
+    "text.normal": "#2e3440"
+  },
+  "dark": {
+    "accent.border": "#88c0d078",
+    "accent.soft": "#88c0d02e",
+    "accent.solid": "#88c0d0",
+    "caption.close_hover": "#bf616a",
+    "caption.close_text": "#eceff4",
+    "data.scope": "#2e3440",
+    "line.border": "#2e3440",
+    "line.control_edge": "#4c566a",
+    "line.divider": "#2e3440",
+    "state.hover": "#434c5e",
+    "state.pressed": "#4c566a",
+    "state.selected": "{accent.soft}",
+    "state.selected_hover": "{accent.soft}",
+    "surface.background": "#2e3440",
+    "surface.canvas": "#2e3440",
+    "surface.chrome": "#2e3440",
+    "surface.panel": "#3b4252",
+    "surface.sunken": "#2e3440",
+    "text.faint": "#c7cbd2",
+    "text.muted": "#dfe2e6",
+    "text.normal": "#f8f9fb"
+  }
+}
