@@ -62,7 +62,7 @@ if ! command -v dpkg-deb >/dev/null 2>&1; then
 else
     DEB_ROOT="$ROOT/package/deb-$NAME"
     rm -rf "$DEB_ROOT"
-    mkdir -p "$DEB_ROOT/DEBIAN" "$DEB_ROOT/usr/bin" \
+    mkdir -p "$DEB_ROOT/DEBIAN" "$DEB_ROOT/usr/bin" "$DEB_ROOT/usr/share/icons" \
         "$DEB_ROOT/usr/share/applications" "$DEB_ROOT/usr/share/doc/nimbus"
     install -m 755 "$BIN_DIR/nimbus" "$DEB_ROOT/usr/bin/nimbus"
     install -m 755 "$BIN_DIR/nimbus-preview" "$DEB_ROOT/usr/bin/nimbus-preview"

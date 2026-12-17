@@ -145,19 +145,26 @@ The window icon comes from the platform PNG through `ViewportBuilder::with_icon`
 
 ## CI and local checks
 
-`.github/workflows/ci.yml` runs format, clippy, tests and a release build on Linux, macOS and
-Windows. It also runs the platform packagers on every push and pull request: macOS DMG, Windows
-zip and NSIS installer, and Linux tarball, `.deb` and AppImage. Those artifacts are not
+`.github/workflows/ci.yml` runs format, clippy, tests and a release build on Ubuntu, macOS 15
+and Windows. It also runs the platform packagers on every push and pull request: macOS DMG,
+Windows zip and NSIS installer, and Linux tarball, `.deb` and AppImage. Those artifacts are not
 published releases; tags publish through the release workflow.
 
-Checked on macOS before the first release workflow run:
+Passed in CI on Linux, macOS 15 and Windows:
+
+- Format, Clippy, tests and release build on all three platforms.
+- Native macOS app bundle and DMG with the `Applications` link.
+- Windows zip and NSIS installer built by `packaging/windows/package.ps1`.
+- Linux tarball, `.deb` and AppImage built by `packaging/linux/package.sh`.
+- The `.deb` was checked to contain `usr/share/icons/hicolor/<size>/apps/nimbus.png`, the
+desktop entry and both binaries.
+
+Also checked locally on macOS:
 
 - `packaging/macos/package.sh debug` made a bundle and DMG; `codesign --verify --strict` passed,
   and the DMG mounted with `Nimbus.app` and the `Applications` link.
-- `makensis` compiled `packaging/windows/nimbus.nsi` locally with placeholder binaries.
-- `packaging/linux/package.sh` was checked on macOS with stub binaries and a stub `dpkg-deb`.
+- `makensis` compiled `packaging/windows/nimbus.nsi` with placeholder binaries.
 - `actionlint` passed on both workflow files.
 
-Not yet checked on real runners: the universal macOS build, the Windows `package.ps1` run,
-the Linux build and AppImage, and signing/notarisation. The first tag or workflow run will
-exercise those paths.
+Not yet checked: the tag-triggered release workflow, the universal macOS build (`UNIVERSAL=1`),
+and signing/notarisation. Those paths need a tag and, for signing, repository secrets.
