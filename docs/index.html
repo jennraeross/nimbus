@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nimbus — a calm, fast file manager</title>
+  <meta name="description" content="Nimbus is an open-source file manager for macOS, Windows and Linux with Miller columns, fast previews, themes and keyboard-first controls.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Nimbus home">
+        <img src="icon.png" alt="" width="32" height="32">
+        <span>Nimbus</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#preview">Previews</a>
+        <a href="#keys">Keys</a>
+        <a href="#themes">Themes</a>
+        <a href="#install">Install</a>
+      </nav>
+      <a class="btn btn-small" href="https://github.com/jennraeross/nimbus">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.5 7.5 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        GitHub
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" id="top">
+      <div class="eyebrow">
+        <span class="eyebrow-dot" aria-hidden="true"></span>
+        Open source · macOS, Windows &amp; Linux
+      </div>
+      <h1>Your files,<br><span class="grad">calmly in view.</span></h1>
+      <p class="lede">
+        Nimbus is a fast, thoughtful file manager built around Miller columns, instant previews
+        and keyboard-first control. Keep your place. Find anything. Move files without worry.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/jennraeross/nimbus">
+          View source on GitHub
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
+        <a class="btn" href="#features">Explore features</a>
+      </div>
+      <ul class="hero-facts" aria-label="Highlights">
+        <li>Miller columns</li>
+        <li>Quick Look</li>
+        <li>Symlink-safe file work</li>
+        <li>Themes</li>
+        <li>MIT / Apache-2.0</li>
+      </ul>
+    </section>
+
+    <section class="hero-shot wrap" aria-label="Nimbus screenshot">
+      <div class="glow" aria-hidden="true"></div>
+      <figure class="shot">
+        <img src="screenshot.png" width="1600" height="1076" alt="Nimbus showing a dark theme with the sidebar, Miller columns, a preview pane and the status bar.">
+      </figure>
+    </section>
+
+    <section class="section wrap" id="features">
+      <div class="section-head">
+        <p class="kicker">Features</p>
+        <h2>Everything you need to move through files.</h2>
+        <p class="section-lede">A focused set of tools that stay out of your way until you need them.</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg>
+          </div>
+          <h3>Miller columns</h3>
+          <p>Every folder opens beside its parent. Walk deep, step back with <kbd>Backspace</kbd>, and always see where you came from.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+          </div>
+          <h3>Quick Look previews</h3>
+          <p>Press <kbd>Space</kbd> for a large preview of almost anything: code, Markdown, images, PDFs, RAW photos, audio and Office files.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>
+          </div>
+          <h3>Keyboard first</h3>
+          <p>Three shortcut sets — Default, Vim and Strata — with vim sequences like <code>gg</code>, <code>yy</code> and <code>dd</code>. Find anything with <kbd>Ctrl K</kbd>.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2.3-1 2.3-2.2 0-.6-.2-1.1-.5-1.6-.3-.4-.4-.8-.4-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4.2C20.6 6 16.7 3 12 3Z"/><circle cx="7.8" cy="11" r="1.1"/><circle cx="10.5" cy="7.4" r="1.1"/><circle cx="15" cy="7.6" r="1.1"/></svg>
+          </div>
+          <h3>Themes that feel like home</h3>
+          <p>Everforest, Catppuccin, Rosé Pine, Dracula, Nord, One Dark and Solarized, plus custom themes that reload live as you edit them.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.4 3.2 7.7 7.5 9.5 4.3-1.8 7.5-5.1 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg>
+          </div>
+          <h3>Safe file work</h3>
+          <p>Conflict choices, folder merge, undo, Trash restore, batch rename, zip compression and extraction. Long jobs run in the background with cancel and retry.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M12 9v10"/></svg>
+          </div>
+          <h3>Tabs, panes and more</h3>
+          <p>Split a tab into two panes with <kbd>F3</kbd>, keep tabs for different projects, pin places, and watch folders update as files change.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section wrap" id="preview">
+      <div class="split">
+        <div class="split-copy">
+          <p class="kicker">Previews</p>
+          <h2>A look inside, before you open it.</h2>
+          <p class="section-lede">
+            Quick Look opens a large preview over the window and stays open while you move
+            through files. Use the side preview pane in every view when you want it always there.
+          </p>
+          <ul class="check-list">
+            <li>Syntax-highlighted code and plain text for about 220 languages</li>
+            <li>Rendered Markdown with headings, tables and code blocks</li>
+            <li>Images, SVGs, PDFs, RAW photos and extra image formats</li>
+            <li>Video frames, audio playback with tags and cover art</li>
+            <li>Office, OpenDocument and RTF documents</li>
+          </ul>
+        </div>
+        <aside class="key-panel" aria-label="Quick Look shortcut">
+          <div class="key-panel-top">
+            <span class="dot red" aria-hidden="true"></span>
+            <span class="dot yellow" aria-hidden="true"></span>
+            <span class="dot green" aria-hidden="true"></span>
+            <span class="key-panel-title">Quick Look</span>
+          </div>
+          <div class="space-key" aria-hidden="true">Space</div>
+          <p class="key-panel-copy">Open a large preview of the selected file.</p>
+          <div class="preview-pills">
+            <span>Code</span><span>Markdown</span><span>Images</span><span>PDF</span>
+            <span>RAW</span><span>SVG</span><span>Audio</span><span>Video</span><span>Office</span>
+          </div>
+          <p class="key-panel-foot">Pinch to zoom images and PDF pages, drag to pan, double-click to fit.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section wrap" id="keys">
+      <div class="section-head">
+        <p class="kicker">Keyboard</p>
+        <h2>Stay in flow.</h2>
+        <p class="section-lede">Every action is in the menus and the command palette. On macOS, <kbd>Ctrl</kbd> means <kbd>Cmd</kbd>.</p>
+      </div>
+      <div class="keys-grid">
+        <div class="key-card"><div class="key-row"><kbd>Space</kbd></div><span>Quick Look</span></div>
+        <div class="key-card"><div class="key-row"><kbd>Ctrl</kbd><kbd>K</kbd></div><span>Find files</span></div>
+        <div class="key-card"><div class="key-row"><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>P</kbd></div><span>Command palette</span></div>
+        <div class="key-card"><div class="key-row"><kbd>Ctrl</kbd><kbd>L</kbd></div><span>Go to path</span></div>
+        <div class="key-card"><div class="key-row"><kbd>F2</kbd></div><span>Rename</span></div>
+        <div class="key-card"><div class="key-row"><kbd>Ctrl</kbd><kbd>Z</kbd></div><span>Undo</span></div>
+      </div>
+      <p class="section-note"><a href="https://github.com/jennraeross/nimbus/blob/main/docs/shortcuts.md">See every shortcut →</a></p>
+    </section>
+
+    <section class="section wrap" id="themes">
+      <div class="split split-reverse">
+        <div class="theme-card">
+          <div class="theme-card-head">
+            <span>Bundled palettes</span>
+            <span class="theme-count">7 + craft-theme</span>
+          </div>
+          <ul class="theme-list">
+            <li><span class="swatch" style="--sw-bg:#2f3b35;--sw-ac:#a7c080"></span><span>Everforest</span></li>
+            <li><span class="swatch" style="--sw-bg:#1e1e2e;--sw-ac:#cba6f7"></span><span>Catppuccin</span></li>
+            <li><span class="swatch" style="--sw-bg:#191724;--sw-ac:#ebbcba"></span><span>Rosé Pine</span></li>
+            <li><span class="swatch" style="--sw-bg:#282a36;--sw-ac:#bd93f9"></span><span>Dracula</span></li>
+            <li><span class="swatch" style="--sw-bg:#2e3440;--sw-ac:#88c0d0"></span><span>Nord</span></li>
+            <li><span class="swatch" style="--sw-bg:#282c34;--sw-ac:#98c379"></span><span>One Dark</span></li>
+            <li><span class="swatch" style="--sw-bg:#002b36;--sw-ac:#268bd2"></span><span>Solarized</span></li>
+          </ul>
+        </div>
+        <div class="split-copy">
+          <p class="kicker">Themes</p>
+          <h2>Make it yours.</h2>
+          <p class="section-lede">
+            Switch between light and dark, adjust text size and row density, and choose a drawn
+            or system titlebar. Every colour comes from theme tokens, so everything stays readable.
+          </p>
+          <ul class="check-list">
+            <li>Import Strata-style TOML or craft theme JSON files</li>
+            <li>Drop a theme in the folder and see it update in about a second</li>
+            <li>Export the active theme as a starting point for your own</li>
+          </ul>
+          <p class="section-note"><a href="https://github.com/jennraeross/nimbus/blob/main/docs/themes.md">Read the theme guide →</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="install">
+      <div class="section-head">
+        <p class="kicker">Get started</p>
+        <h2>Build it in a minute.</h2>
+        <p class="section-lede">Nimbus needs Rust 1.95 or later. It runs on macOS 11+, Linux and Windows.</p>
+      </div>
+      <div class="install-grid">
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>Run from source</span>
+            <span class="code-tag">any platform</span>
+          </div>
+          <pre><code><span class="prompt">$</span> git clone https://github.com/jennraeross/nimbus.git
+<span class="prompt">$</span> cd nimbus
+<span class="prompt">$</span> cargo run -p nimbus</code></pre>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head">
+            <span>Build a macOS app</span>
+            <span class="code-tag">macOS</span>
+          </div>
+          <pre><code><span class="prompt">$</span> packaging/macos/package.sh
+
+<span class="comment"># builds package/Nimbus.app and a DMG</span>
+<span class="comment"># ad-hoc signed — right-click → Open on first launch</span></code></pre>
+        </div>
+      </div>
+      <div class="install-actions">
+        <a class="btn btn-primary" href="https://github.com/jennraeross/nimbus#readme">Read the README</a>
+        <a class="btn" href="https://github.com/jennraeross/nimbus/blob/main/docs/packaging.md">Packaging guide</a>
+        <a class="btn" href="https://github.com/jennraeross/nimbus/issues">Report an issue</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <img src="icon.png" alt="" width="28" height="28">
+        <div>
+          <strong>Nimbus</strong>
+          <p>A calm, fast file manager for macOS, Windows and Linux.</p>
+        </div>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="https://github.com/jennraeross/nimbus">GitHub</a>
+        <a href="https://github.com/jennraeross/nimbus#readme">README</a>
+        <a href="https://github.com/jennraeross/nimbus/blob/main/docs/shortcuts.md">Shortcuts</a>
+        <a href="https://github.com/jennraeross/nimbus/blob/main/docs/themes.md">Themes</a>
+        <a href="https://github.com/jennraeross/nimbus/blob/main/docs/packaging.md">Packaging</a>
+      </nav>
+      <p class="footer-legal">Open source under MIT OR Apache-2.0 · Built with Rust, egui and <a href="https://github.com/storytold/craft-libs">craft-libs</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
